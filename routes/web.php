@@ -5,12 +5,8 @@ use Inertia\Inertia;
 use Laravel\Fortify\Features;
 
 Route::get('/', function () {
-    return redirect()->route('dashboard');
+    return redirect()->route('notes.index');
 })->name('home');
-
-Route::get('dashboard', function () {
-    return Inertia::render('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::resource('notes', \App\Http\Controllers\NoteController::class)
     ->middleware(['auth', 'verified']);

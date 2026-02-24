@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import { NotebookEditor } from './NotebookEditor';
 
 interface Note {
@@ -7,6 +7,7 @@ interface Note {
     title: string | null;
     content: string | null;
     default_color: string | null;
+    updated_at: string;
 }
 
 interface Props {
@@ -17,22 +18,11 @@ export function NotebookPage({ note }: Props) {
     const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
     const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-    // Current state refs to ensure debounced function gets the latest data
     const noteDataRef = useRef({
         title: note.title,
         content: note.content,
         default_color: note.default_color,
     });
-
-    // Update refs when props change (e.g. from switching notes)
-    useEffect(() => {
-        noteDataRef.current = {
-            title: note.title,
-            content: note.content,
-            default_color: note.default_color,
-        };
-        setSaveStatus('idle');
-    }, [note.id]);
 
     const performSave = useCallback(() => {
         setSaveStatus('saving');
@@ -76,19 +66,25 @@ export function NotebookPage({ note }: Props) {
         debouncedSave();
     };
 
-    return (
-        <div className="w-full max-w-3xl bg-[#fdfbf7] min-h-[800px] shadow-lg relative border border-neutral-200 notebook-paper mx-auto my-8">
-            {/* Red left margin line */}
-            <div className="absolute left-10 md:left-16 top-0 bottom-0 w-px bg-red-400 opacity-60"></div>
-            <div className="absolute left-11 md:left-[68px] top-0 bottom-0 w-px bg-red-400 opacity-60"></div>
+    // Format the date
+    const dateObj = new Date(note.updated_at);
+    const dateString = dateObj.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const timeString = dateObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
-            {/* Save Status Indicator */}
-            <div className="absolute top-4 right-6 pt-2 z-20 text-xs font-medium text-neutral-400 font-sans">
-                {saveStatus === 'saving' && <span className="animate-pulse">Saving...</span>}
-                {saveStatus === 'saved' && <span className="text-green-600/70">Saved</span>}
+    return (
+        <div className="w-full max-w-4xl min-h-full relative mx-auto my-4">
+            {/* Header info / Save Status Indicator */}
+            <div className="flex items-center justify-between mb-8">
+                <div className="text-sm font-medium text-neutral-400 font-sans">
+                    {dateString} às {timeString}
+                </div>
+                <div className="text-xs font-medium text-neutral-400 font-sans min-w-[60px] text-right">
+                    {saveStatus === 'saving' && <span className="animate-pulse">Salvando...</span>}
+                    {saveStatus === 'saved' && <span className="text-green-600/70">Salvo</span>}
+                </div>
             </div>
 
-            <div className="pl-16 md:pl-24 pr-8 py-12 relative z-10 w-full h-full flex flex-col font-handwriting text-xl">
+            <div className="w-full h-full flex flex-col font-sans">
                 <NotebookEditor
                     note={note}
                     onUpdateContent={handleUpdateContent}

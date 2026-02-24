@@ -1,33 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
-import { EditorToolbar, COLORS } from './EditorToolbar';
+import { EditorToolbar } from './EditorToolbar';
 
 interface Note {
     id: string;
     title: string | null;
     content: string | null;
-    default_color: string | null;
 }
 
 interface NotebookEditorProps {
     note: Note;
     onUpdateContent: (content: string) => void;
     onUpdateTitle: (title: string) => void;
-    onUpdateColor: (color: string) => void;
+    onUpdateColor: (color: string) => void; // Keeping prop to avoid breaking NotebookPage, though unused
 }
 
-export function NotebookEditor({ note, onUpdateContent, onUpdateTitle, onUpdateColor }: NotebookEditorProps) {
+export function NotebookEditor({ note, onUpdateContent, onUpdateTitle }: NotebookEditorProps) {
     const editorRef = useRef<HTMLDivElement>(null);
     const [title, setTitle] = useState(note.title || '');
-    const [currentColor, setCurrentColor] = useState(note.default_color || COLORS.blue);
 
-    // Load content when the note changes, avoiding re-renders while typing
+    // Load initial content exactly once when the component mounts
+    // We rely on the parent providing key={note.id} to remount when switching notes
     useEffect(() => {
         if (editorRef.current) {
             editorRef.current.innerHTML = note.content || '';
         }
-        setTitle(note.title || '');
-        setCurrentColor(note.default_color || COLORS.blue);
-    }, [note.id]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     // Handle typing in the editor
     const handleInput = () => {
@@ -45,17 +43,10 @@ export function NotebookEditor({ note, onUpdateContent, onUpdateTitle, onUpdateC
     // Execute rich text formatting
     const handleFormat = (command: string, value?: string) => {
         document.execCommand(command, false, value);
-        // Need to focus back to the editor
         if (editorRef.current) {
             editorRef.current.focus();
             handleInput(); // Trigger a save after formatting
         }
-    };
-
-    // Handle default text color change
-    const handleColorChange = (color: string) => {
-        setCurrentColor(color);
-        onUpdateColor(color);
     };
 
     // Apply keyboard shortcuts
@@ -69,6 +60,10 @@ export function NotebookEditor({ note, onUpdateContent, onUpdateTitle, onUpdateC
                 e.preventDefault();
                 handleFormat('italic');
             }
+            if ((e.metaKey || e.ctrlKey) && e.key === 'u') {
+                e.preventDefault();
+                handleFormat('underline');
+            }
         };
 
         const editorElement = editorRef.current;
@@ -76,23 +71,17 @@ export function NotebookEditor({ note, onUpdateContent, onUpdateTitle, onUpdateC
             editorElement.addEventListener('keydown', handleKeyDown);
             return () => editorElement.removeEventListener('keydown', handleKeyDown);
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // Also listen to enter to insert properly, or just let contentEditable do its thing.
-    // For now, let contentEditable handle enters natively.
-
     return (
-        <div className="flex flex-col h-full z-20 relative">
-            <EditorToolbar
-                defaultColor={currentColor}
-                onColorChange={handleColorChange}
-                onFormat={handleFormat}
-            />
+        <div className="flex flex-col h-full z-20 relative px-4">
+            <EditorToolbar onFormat={handleFormat} />
 
             <input
                 type="text"
-                className="w-full text-3xl font-bold bg-transparent border-none outline-none focus:ring-0 px-0 py-2 mb-4 placeholder-neutral-400"
-                placeholder="Title"
+                className="w-full text-4xl font-semibold bg-transparent border-none outline-none focus:ring-0 px-0 py-2 mb-6 placeholder-neutral-300 dark:placeholder-neutral-700 text-neutral-900 dark:text-neutral-50"
+                placeholder="Título"
                 value={title}
                 onChange={handleTitleChange}
             />
@@ -101,11 +90,7 @@ export function NotebookEditor({ note, onUpdateContent, onUpdateTitle, onUpdateC
                 ref={editorRef}
                 contentEditable
                 onInput={handleInput}
-                className="flex-1 w-full outline-none leading-relaxed"
-                style={{
-                    color: currentColor,
-                    minHeight: '400px',
-                }}
+                className="flex-1 w-full outline-none prose prose-neutral dark:prose-invert max-w-none prose-p:leading-relaxed prose-headings:font-medium prose-headings:text-neutral-900 dark:prose-headings:text-neutral-50 min-h-[500px]"
             />
         </div>
     );

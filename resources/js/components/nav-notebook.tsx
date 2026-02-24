@@ -6,8 +6,7 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-    SidebarMenuAction,
-    useSidebar,
+    SidebarMenuAction
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 
@@ -18,10 +17,10 @@ interface Note {
 }
 
 export function NavNotebook() {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { props } = usePage<any>();
     const notes: Note[] = props.notes || [];
     const { isCurrentUrl } = useCurrentUrl();
-    const { isMobile } = useSidebar();
     const { post, processing } = useForm({});
     const deleteForm = useForm({});
 
