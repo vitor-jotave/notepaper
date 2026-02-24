@@ -77,14 +77,8 @@ export default function Login({
                                 <InputError message={errors.password} />
                             </div>
 
-                            <div className="flex items-center space-x-3">
-                                <Checkbox
-                                    id="remember"
-                                    name="remember"
-                                    tabIndex={3}
-                                />
-                                <Label htmlFor="remember">Remember me</Label>
-                            </div>
+                            {/* Always remember user in desktop app */}
+                            <input type="hidden" name="remember" value="on" />
 
                             <Button
                                 type="submit"
