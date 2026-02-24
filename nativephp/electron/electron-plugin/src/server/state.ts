@@ -1,4 +1,4 @@
-import {BrowserWindow, Tray, UtilityProcess} from "electron";
+import type {BrowserWindow, Tray, UtilityProcess} from "electron";
 import Store from "electron-store";
 import { notifyLaravel } from "./utils.js";
 

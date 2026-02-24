@@ -1,5 +1,5 @@
-import express from 'express'
 import {globalShortcut} from 'electron'
+import express from 'express'
 import {notifyLaravel} from "../utils.js";
 const router = express.Router();
 

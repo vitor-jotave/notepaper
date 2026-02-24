@@ -1,5 +1,5 @@
-import express from "express";
 import { shell } from "electron";
+import express from "express";
 
 const router = express.Router();
 
@@ -14,7 +14,7 @@ router.post("/show-item-in-folder", (req, res) => {
 router.post("/open-item", async (req, res) => {
   const { path } = req.body;
 
-  let result = await shell.openPath(path);
+  const result = await shell.openPath(path);
 
   res.json({
     result

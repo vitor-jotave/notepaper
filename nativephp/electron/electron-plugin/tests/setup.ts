@@ -1,8 +1,8 @@
 // vitest-setup.ts
 
+import express from 'express';
 import { vi } from 'vitest';
 import { mockForNodeRequire } from "vitest-mock-commonjs"
-import express from 'express';
 
 // Mock electron
 mockForNodeRequire('electron', () => ({

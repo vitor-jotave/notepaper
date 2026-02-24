@@ -1,6 +1,6 @@
 import { shell } from 'electron';
-import { notifyLaravel, goToUrl } from '../../utils.js';
 import state from '../../state.js';
+import { notifyLaravel, goToUrl } from '../../utils.js';
 
 function triggerMenuItemEvent(menuItem, combo) {
     notifyLaravel('events', {
@@ -60,7 +60,7 @@ export function compileMenu (item) {
     }
 
     if (item.type === 'role') {
-        let menuItem = {
+        const menuItem = {
             role: item.role
         };
 

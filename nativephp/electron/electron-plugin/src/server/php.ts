@@ -3,15 +3,15 @@ import fs_extra from 'fs-extra';
 
 const {copySync, mkdirpSync} = fs_extra;
 
-import Store from 'electron-store'
-import {promisify} from 'util'
-import {join, resolve} from 'path'
-import {app} from 'electron'
 import {execFile, spawn, spawnSync} from 'child_process'
 import {createServer} from 'net'
-import state from "./state.js";
+import {join, resolve} from 'path'
+import {promisify} from 'util'
+import {app} from 'electron'
+import Store from 'electron-store'
 import getPort, {portNumbers} from 'get-port';
-import {ProcessResult} from "./ProcessResult.js";
+import type {ProcessResult} from "./ProcessResult.js";
+import state from "./state.js";
 
 // TODO: maybe in dev, don't go to the userData folder and stay in the Laravel app folder
 const storagePath = join(app.getPath('userData'), 'storage')
@@ -96,7 +96,7 @@ async function retrievePhpIniSettings() {
         env
     };
 
-    let command = ['artisan', 'native:php-ini'];
+    const command = ['artisan', 'native:php-ini'];
 
     if (runningSecureBuild()) {
         command.unshift(join(appPath, 'build', '__nativephp_app_bundle'));
@@ -114,7 +114,7 @@ async function retrieveNativePHPConfig() {
         env
     };
 
-    let command = ['artisan', 'native:config'];
+    const command = ['artisan', 'native:config'];
 
     if (runningSecureBuild()) {
         command.unshift(join(appPath, 'build', '__nativephp_app_bundle'));
@@ -129,7 +129,7 @@ function callPhp(args, options, phpIniSettings = {}) {
         args.unshift(join(getAppPath(), 'build', '__nativephp_app_bundle'));
     }
 
-    let iniSettings = Object.assign(getDefaultPhpIniSettings(), phpIniSettings);
+    const iniSettings = Object.assign(getDefaultPhpIniSettings(), phpIniSettings);
 
     Object.keys(iniSettings).forEach(key => {
         args.unshift('-d', `${key}=${iniSettings[key]}`);
@@ -158,7 +158,7 @@ function callPhpSync(args, options, phpIniSettings = {}) {
         args.unshift(join(getAppPath(), 'build', '__nativephp_app_bundle'));
     }
 
-    let iniSettings = Object.assign(getDefaultPhpIniSettings(), phpIniSettings);
+    const iniSettings = Object.assign(getDefaultPhpIniSettings(), phpIniSettings);
 
     Object.keys(iniSettings).forEach(key => {
         args.unshift('-d', `${key}=${iniSettings[key]}`);
@@ -281,7 +281,7 @@ interface EnvironmentVariables {
 
 function getDefaultEnvironmentVariables(secret?: string, apiPort?: number): EnvironmentVariables {
     // Base variables with string values (no null values)
-    let variables: EnvironmentVariables = {
+    const variables: EnvironmentVariables = {
         APP_ENV: process.env.NODE_ENV === 'development' ? 'local' : 'production',
         APP_DEBUG: process.env.NODE_ENV === 'development' ? 'true' : 'false',
         LARAVEL_STORAGE_PATH: storagePath,
@@ -355,7 +355,7 @@ function serveApp(secret, apiPort, phpIniSettings): Promise<ProcessResult> {
         if (shouldOptimize(store)) {
             console.log('Caching view and routes...');
 
-            let result = callPhpSync(['artisan', 'optimize'], phpOptions, phpIniSettings);
+            const result = callPhpSync(['artisan', 'optimize'], phpOptions, phpIniSettings);
 
             if (result.status !== 0) {
                 console.error('Failed to cache view and routes:', result.stderr.toString());
@@ -372,7 +372,7 @@ function serveApp(secret, apiPort, phpIniSettings): Promise<ProcessResult> {
                 console.log('Database path:', databaseFile);
             }
 
-            let result = callPhpSync(['artisan', 'migrate', '--force'], phpOptions, phpIniSettings);
+            const result = callPhpSync(['artisan', 'migrate', '--force'], phpOptions, phpIniSettings);
 
             if (result.status !== 0) {
                 console.error('Failed to migrate database:', result.stderr.toString());
@@ -428,7 +428,7 @@ function serveApp(secret, apiPort, phpIniSettings): Promise<ProcessResult> {
                 });
             } else {
                 if (error.includes('[NATIVE_EXCEPTION]:')) {
-                    let logFile = join(storagePath, 'logs');
+                    const logFile = join(storagePath, 'logs');
 
                     console.log();
                     console.error('Error in PHP:');

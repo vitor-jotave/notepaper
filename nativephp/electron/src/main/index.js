@@ -1,9 +1,9 @@
-import {app} from 'electron'
-import NativePHP from '#plugin'
 import path from 'path'
+import {app} from 'electron'
+import fixPath from 'fix-path';
+import NativePHP from '#plugin'
 
 // Inherit User's PATH in Process & ChildProcess
-import fixPath from 'fix-path';
 fixPath();
 
 const buildPath = path.resolve(import.meta.dirname, import.meta.env.MAIN_VITE_NATIVEPHP_BUILD_PATH);

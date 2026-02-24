@@ -1,12 +1,12 @@
-import express from 'express';
-import { BrowserWindow } from 'electron';
-import state from '../state.js';
 import { fileURLToPath } from 'url'
-import { notifyLaravel, goToUrl, appendWindowIdToUrl } from '../utils.js';
+import {enable} from "@electron/remote/main/index.js";
+import { BrowserWindow } from 'electron';
 import windowStateKeeper from 'electron-window-state';
+import express from 'express';
+import state from '../state.js';
+import { notifyLaravel, goToUrl, appendWindowIdToUrl } from '../utils.js';
 import mergePreferences from '../webPreferences.js'
 
-import {enable} from "@electron/remote/main/index.js";
 
 const router = express.Router();
 

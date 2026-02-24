@@ -1,31 +1,31 @@
-import express from "express";
+import type { Server } from "net";
 import bodyParser from "body-parser";
+import express from "express";
 import getPort, {portNumbers} from "get-port";
-import middleware from "./api/middleware.js";
-
-import clipboardRoutes from "./api/clipboard.js";
 import alertRoutes from "./api/alert.js";
 import appRoutes from "./api/app.js";
 import autoUpdaterRoutes from "./api/autoUpdater.js";
-import screenRoutes from "./api/screen.js";
-import dialogRoutes from "./api/dialog.js";
-import debugRoutes from "./api/debug.js";
 import broadcastingRoutes from "./api/broadcasting.js";
-import systemRoutes from "./api/system.js";
-import globalShortcutRoutes from "./api/globalShortcut.js";
-import notificationRoutes from "./api/notification.js";
+import childProcessRoutes from "./api/childProcess.js";
+import clipboardRoutes from "./api/clipboard.js";
+import contextMenuRoutes from "./api/contextMenu.js";
+import debugRoutes from "./api/debug.js";
+import dialogRoutes from "./api/dialog.js";
 import dockRoutes from "./api/dock.js";
+import globalShortcutRoutes from "./api/globalShortcut.js";
 import menuRoutes from "./api/menu.js";
 import menuBarRoutes from "./api/menuBar.js";
-import windowRoutes from "./api/window.js";
+import middleware from "./api/middleware.js";
+
+import notificationRoutes from "./api/notification.js";
+import powerMonitorRoutes from "./api/powerMonitor.js";
 import processRoutes from "./api/process.js";
-import contextMenuRoutes from "./api/contextMenu.js";
+import progressBarRoutes from "./api/progressBar.js";
+import screenRoutes from "./api/screen.js";
 import settingsRoutes from "./api/settings.js";
 import shellRoutes from "./api/shell.js";
-import progressBarRoutes from "./api/progressBar.js";
-import powerMonitorRoutes from "./api/powerMonitor.js";
-import childProcessRoutes from "./api/childProcess.js";
-import { Server } from "net";
+import systemRoutes from "./api/system.js";
+import windowRoutes from "./api/window.js";
 
 export interface APIProcess {
   server: Server;

@@ -1,11 +1,12 @@
+import {join} from "path";
+import {fileURLToPath} from "url";
+import type { UtilityProcess} from 'electron';
+import {utilityProcess} from 'electron';
 import express from 'express';
-import {utilityProcess, UtilityProcess} from 'electron';
+import killSync from "kill-sync";
+import {getAppPath, getDefaultEnvironmentVariables, getDefaultPhpIniSettings, runningSecureBuild} from "../php.js";
 import state from '../state.js';
 import {notifyLaravel} from "../utils.js";
-import {getAppPath, getDefaultEnvironmentVariables, getDefaultPhpIniSettings, runningSecureBuild} from "../php.js";
-import killSync from "kill-sync";
-import {fileURLToPath} from "url";
-import {join} from "path";
 
 const router = express.Router();
 

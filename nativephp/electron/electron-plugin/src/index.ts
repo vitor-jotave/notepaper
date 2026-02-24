@@ -1,9 +1,13 @@
-import CrossProcessExports from "electron";
-import { app, session, powerMonitor } from "electron";
-import { ChildProcessWithoutNullStreams } from "child_process";
+import type { ChildProcessWithoutNullStreams } from "child_process";
+import { resolve } from "path";
 import { initialize } from "@electron/remote/main/index.js";
-import state from "./server/state.js";
 import { electronApp, optimizer } from "@electron-toolkit/utils";
+import type CrossProcessExports from "electron";
+import { app, session, powerMonitor } from "electron";
+import electronUpdater from 'electron-updater';
+import killSync from "kill-sync";
+import ps from "ps-node";
+import { stopAllProcesses } from "./server/api/childProcess.js";
 import {
   retrieveNativePHPConfig,
   retrievePhpIniSettings,
@@ -12,14 +16,10 @@ import {
   startAPI,
   startPhpApp,
 } from "./server/index.js";
+import state from "./server/state.js";
 import { notifyLaravel } from "./server/utils.js";
-import { resolve } from "path";
-import { stopAllProcesses } from "./server/api/childProcess.js";
-import ps from "ps-node";
-import killSync from "kill-sync";
 
 // Workaround for CommonJS module
-import electronUpdater from 'electron-updater';
 const { autoUpdater } = electronUpdater;
 
 class NativePHP {

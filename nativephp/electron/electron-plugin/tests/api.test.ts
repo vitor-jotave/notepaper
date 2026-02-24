@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import startAPIServer, { APIProcess } from "../src/server/api";
 import axios from "axios";
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import type { APIProcess } from "../src/server/api";
+import startAPIServer from "../src/server/api";
 
 vi.mock('electron-updater', () => {
     return {

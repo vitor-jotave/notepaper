@@ -1,6 +1,6 @@
+import axios from 'axios';
 import { session } from 'electron';
 import state from './state.js';
-import axios from 'axios';
 
 export async function appendCookie() {
     const cookie = {

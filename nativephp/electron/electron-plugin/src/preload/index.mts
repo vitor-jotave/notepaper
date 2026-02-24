@@ -17,7 +17,7 @@ const Native = {
         })
     },
     contextMenu: (template) => {
-        let menu = remote.Menu.buildFromTemplate(template);
+        const menu = remote.Menu.buildFromTemplate(template);
         menu.popup({ window: remote.getCurrentWindow() });
     }
 };

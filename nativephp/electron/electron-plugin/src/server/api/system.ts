@@ -1,5 +1,5 @@
-import express from 'express';
 import {BrowserWindow, systemPreferences, safeStorage, nativeTheme} from 'electron';
+import express from 'express';
 
 const router = express.Router();
 
@@ -98,7 +98,7 @@ router.post('/print', async (req, res) => {
 router.post('/print-to-pdf', async (req, res) => {
     const {html, settings} = req.body;
 
-    let printWindow = new BrowserWindow({
+    const printWindow = new BrowserWindow({
         show: false,
     });
 

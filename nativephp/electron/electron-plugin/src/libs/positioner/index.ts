@@ -10,13 +10,13 @@ class Positioner {
     }
 
     _getCoords(position, trayPosition) {
-        let screenSize = this._getScreenSize(trayPosition);
-        let windowSize = this._getWindowSize();
+        const screenSize = this._getScreenSize(trayPosition);
+        const windowSize = this._getWindowSize();
 
         if (trayPosition === undefined) trayPosition = {};
 
         // Positions
-        let positions = {
+        const positions = {
             trayLeft: {
                 x: Math.floor(trayPosition.x),
                 y: screenSize.y,
@@ -153,7 +153,7 @@ class Positioner {
 
     move(position, trayPos) {
         // Get positions coords
-        var coords = this._getCoords(position, trayPos);
+        const coords = this._getCoords(position, trayPos);
 
         // Set the windows position
         this.browserWindow.setPosition(coords.x, coords.y);
@@ -161,7 +161,7 @@ class Positioner {
 
     calculate(position, trayPos) {
         // Get positions coords
-        var coords = this._getCoords(position, trayPos);
+        const coords = this._getCoords(position, trayPos);
 
         return {
             x: coords.x,

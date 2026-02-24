@@ -1,7 +1,7 @@
-import {describe, expect, it, vi} from 'vitest';
-import {notifyLaravel} from "../src/server/utils";
-import state from "../src/server/state";
 import axios from "axios";
+import {describe, expect, it, vi} from 'vitest';
+import state from "../src/server/state";
+import {notifyLaravel} from "../src/server/utils";
 
 vi.mock('axios');
 vi.mock('electron-store');

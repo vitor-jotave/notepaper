@@ -1,10 +1,10 @@
-import express from 'express'
 import { powerMonitor } from 'electron'
+import express from 'express'
 import { notifyLaravel } from '../utils.js';
 const router = express.Router();
 
 router.get('/get-system-idle-state', (req, res) => {
-    let threshold = Number(req.query.threshold) || 60;
+    const threshold = Number(req.query.threshold) || 60;
 
     res.json({
         result: powerMonitor.getSystemIdleState(threshold),

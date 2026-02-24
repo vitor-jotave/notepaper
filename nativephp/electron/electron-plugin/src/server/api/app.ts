@@ -1,5 +1,5 @@
-import express from 'express'
 import { app } from 'electron'
+import express from 'express'
 const router = express.Router();
 
 router.post('/quit', (req, res) => {
