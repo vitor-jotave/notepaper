@@ -10,7 +10,7 @@ export function EditorToolbar({ onFormat }: EditorToolbarProps) {
     const portalNode = typeof document !== 'undefined' ? document.getElementById('editor-toolbar-portal') : null;
 
     const toolbarContent = (
-        <div className="flex items-left w-full justify-left gap-1 text-neutral-500">
+        <div className="flex items-center w-full justify-start gap-1 text-neutral-500 -ml-2">
             <button
                 type="button"
                 onClick={() => onFormat('bold')}

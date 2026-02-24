@@ -74,13 +74,13 @@ export function NotebookPage({ note }: Props) {
     return (
         <div className="w-full max-w-4xl min-h-full relative mx-auto my-4">
             {/* Header info / Save Status Indicator */}
-            <div className="flex items-center justify-between mb-8">
-                <div className="text-sm font-medium text-neutral-400 font-sans">
-                    {dateString} às {timeString}
-                </div>
+            <div className="flex items-center justify-end mb-8 gap-4">
                 <div className="text-xs font-medium text-neutral-400 font-sans min-w-[60px] text-right">
                     {saveStatus === 'saving' && <span className="animate-pulse">Salvando...</span>}
                     {saveStatus === 'saved' && <span className="text-green-600/70">Salvo</span>}
+                </div>
+                <div className="text-sm font-medium text-neutral-400 font-sans">
+                    {dateString} às {timeString}
                 </div>
             </div>
 

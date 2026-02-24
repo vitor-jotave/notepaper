@@ -75,12 +75,12 @@ export function NotebookEditor({ note, onUpdateContent, onUpdateTitle }: Noteboo
     }, []);
 
     return (
-        <div className="flex flex-col h-full z-20 relative px-4">
+        <div className="flex flex-col h-full z-20 relative">
             <EditorToolbar onFormat={handleFormat} />
 
             <input
                 type="text"
-                className="w-full text-4xl font-semibold bg-transparent border-none outline-none focus:ring-0 px-0 py-2 mb-6 placeholder-neutral-300 dark:placeholder-neutral-700 text-neutral-900 dark:text-neutral-50"
+                className="w-full text-4xl font-bold bg-transparent border-none outline-none focus:ring-0 px-0 py-2 mb-6 placeholder-neutral-300 dark:placeholder-neutral-700 text-neutral-900 dark:text-neutral-50"
                 placeholder="Título"
                 value={title}
                 onChange={handleTitleChange}
