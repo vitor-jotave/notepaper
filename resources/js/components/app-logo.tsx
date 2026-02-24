@@ -8,9 +8,9 @@ export default function AppLogo() {
                 </span>
             </div>
             <div className="grid flex-1 text-left group-data-[state=collapsed]:hidden">
-                <span className="mb-0.5 truncate leading-none flex items-baseline text-sidebar-foreground">
+                <span className="mb-0.5 flex items-baseline pr-2 text-sidebar-foreground">
                     <span className="font-sans font-bold text-xl tracking-tight">Paper</span>
-                    <span className="font-handwriting text-3xl ml-[-1px] font-medium">Note</span>
+                    <span className="font-handwriting text-3xl ml-[-1px] font-medium leading-none">Note</span>
                 </span>
             </div>
         </>
