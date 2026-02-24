@@ -1,12 +1,16 @@
 import { Bold, Italic, Underline, List, ListOrdered } from 'lucide-react';
 
+import { createPortal } from 'react-dom';
+
 interface EditorToolbarProps {
     onFormat: (command: string, value?: string) => void;
 }
 
 export function EditorToolbar({ onFormat }: EditorToolbarProps) {
-    return (
-        <div className="flex items-center gap-1 mb-6 text-neutral-500">
+    const portalNode = typeof document !== 'undefined' ? document.getElementById('editor-toolbar-portal') : null;
+
+    const toolbarContent = (
+        <div className="flex items-left w-full justify-left gap-1 text-neutral-500">
             <button
                 type="button"
                 onClick={() => onFormat('bold')}
@@ -32,7 +36,7 @@ export function EditorToolbar({ onFormat }: EditorToolbarProps) {
                 <Underline className="w-4 h-4" />
             </button>
 
-            <div className="w-px h-4 bg-neutral-200 dark:bg-neutral-700 mx-1"></div>
+            <div className="w-px h-4 bg-neutral-200 dark:bg-neutral-700 mx-2"></div>
 
             <button
                 type="button"
@@ -52,4 +56,10 @@ export function EditorToolbar({ onFormat }: EditorToolbarProps) {
             </button>
         </div>
     );
+
+    if (!portalNode) {
+        return null;
+    }
+
+    return createPortal(toolbarContent, portalNode);
 }
