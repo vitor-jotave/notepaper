@@ -141,3 +141,29 @@
         @apply bg-background text-foreground;
     }
 }
+
+@layer utilities {
+    .font-handwriting {
+        font-family: 'Caveat', cursive;
+    }
+    
+    .font-sans {
+        font-family: 'Inter', sans-serif;
+    }
+
+    .notebook-paper {
+        background-color: #fdfbf7;
+        background-image: repeating-linear-gradient(
+            transparent,
+            transparent 31px,
+            #e2e8f0 31px,
+            #e2e8f0 32px
+        );
+        background-position: 0 40px; /* Aligns the lines starting a bit lower */
+        box-shadow: 
+            0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+            0 2px 4px -1px rgba(0, 0, 0, 0.06), 
+            inset 8px 0 16px -8px rgba(0, 0, 0, 0.1);
+        border-radius: 2px 8px 8px 2px;
+    }
+}

@@ -77,18 +77,18 @@ export function NotebookPage({ note }: Props) {
     };
 
     return (
-        <div className="w-full max-w-3xl bg-[#fdfbf7] min-h-[800px] shadow-lg relative border border-neutral-200">
+        <div className="w-full max-w-3xl bg-[#fdfbf7] min-h-[800px] shadow-lg relative border border-neutral-200 notebook-paper mx-auto my-8">
             {/* Red left margin line */}
             <div className="absolute left-10 md:left-16 top-0 bottom-0 w-px bg-red-400 opacity-60"></div>
             <div className="absolute left-11 md:left-[68px] top-0 bottom-0 w-px bg-red-400 opacity-60"></div>
 
             {/* Save Status Indicator */}
-            <div className="absolute top-4 right-6 pt-2 z-20 text-xs font-medium text-neutral-400">
+            <div className="absolute top-4 right-6 pt-2 z-20 text-xs font-medium text-neutral-400 font-sans">
                 {saveStatus === 'saving' && <span className="animate-pulse">Saving...</span>}
                 {saveStatus === 'saved' && <span className="text-green-600/70">Saved</span>}
             </div>
 
-            <div className="pl-16 md:pl-24 pr-8 py-12 relative z-10 w-full h-full flex flex-col">
+            <div className="pl-16 md:pl-24 pr-8 py-12 relative z-10 w-full h-full flex flex-col font-handwriting text-xl">
                 <NotebookEditor
                     note={note}
                     onUpdateContent={handleUpdateContent}
@@ -96,8 +96,6 @@ export function NotebookPage({ note }: Props) {
                     onUpdateColor={handleUpdateColor}
                 />
             </div>
-
-            {/* Notebook lined paper styling will be expanded in PR 5 */}
         </div>
     );
 }
