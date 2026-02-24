@@ -98,7 +98,7 @@
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
+    --background: oklch(17.304% 0.00002 271.152);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.145 0 0);
     --card-foreground: oklch(0.985 0 0);
@@ -151,18 +151,34 @@
         font-family: 'Inter', sans-serif;
     }
 
-    .notebook-paper {
-        background-color: #fdfbf7;
+
+    /* Force all direct children (paragraphs, lists) to clear margins and align to grid */
+    .editor-content-lined>* {
+        margin: 0 !important;
+        padding: 0 !important;
         background-image: repeating-linear-gradient(transparent,
-                transparent 31px,
-                #e2e8f0 31px,
-                #e2e8f0 32px);
-        background-position: 0 40px;
-        /* Aligns the lines starting a bit lower */
-        box-shadow:
-            0 4px 6px -1px rgba(0, 0, 0, 0.1),
-            0 2px 4px -1px rgba(0, 0, 0, 0.06),
-            inset 8px 0 16px -8px rgba(0, 0, 0, 0.1);
-        border-radius: 2px 8px 8px 2px;
+                transparent 34px,
+                color-mix(in srgb, currentColor 20%, transparent) 34px,
+                color-mix(in srgb, currentColor 20%, transparent) 35px,
+                transparent 35px);
+        background-position: 0 0;
+        background-attachment: local;
+        min-height: 35px;
+        line-height: 35px !important;
+    }
+
+    /* Keep indentation for lists but zero out vertical margins */
+    .editor-content-lined>ul,
+    .editor-content-lined>ol {
+        margin: 0 !important;
+        padding: 0 0 0 1.5rem !important;
+    }
+
+    /* Ensure list items don't break the grid */
+    .editor-content-lined>ul>li,
+    .editor-content-lined>ol>li {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 35px !important;
     }
 }
