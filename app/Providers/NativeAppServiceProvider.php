@@ -14,9 +14,12 @@ class NativeAppServiceProvider implements ProvidesPhpIni
     public function boot(): void
     {
         Window::open()
+            ->titleBarHidden()
             ->title('Notepaper')
             ->width(1280)
-            ->height(720);
+            ->height(720)
+            ->transparent()
+            ->vibrancy('sidebar');
     }
 
     /**

@@ -16,5 +16,10 @@ export function AppShell({ children, variant = 'header' }: Props) {
         );
     }
 
-    return <SidebarProvider defaultOpen={isOpen}>{children}</SidebarProvider>;
+    return (
+        <SidebarProvider defaultOpen={isOpen}>
+            <div className="fixed top-0 left-0 right-0 h-8 [webkit-app-region:drag] z-50 pointer-events-none" />
+            {children}
+        </SidebarProvider>
+    );
 }
